@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NIET Admin Demo</title><link rel="stylesheet" href="style.css"><style>
+body{background:#f1f5fa}.admin-wrap{width:min(900px,92%);margin:55px auto}.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.panel{background:#fff;padding:28px;border-radius:14px;box-shadow:0 12px 35px #102d5510;margin-bottom:20px}.panel h1,.panel h2{font-family:Manrope;color:#102d55}.warning{background:#fff6df;border-left:4px solid #d99a19;padding:14px;color:#694b10;font-size:13px;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;color:#102d55}.field input,.field textarea{margin-top:6px}.muted{color:#66758a;font-size:13px;line-height:1.7}.preview{padding:15px;background:#f4f7fb;border-radius:8px;white-space:pre-wrap}@media(max-width:650px){.grid{grid-template-columns:1fr}.admin-wrap{margin:25px auto}}
+</style></head><body><div class="admin-wrap">
+<div class="admin-top"><a class="brand" href="index.html"><span class="brand-mark">N</span><span><b>NIET</b><small>Admin workspace</small></span></a><a class="admin-link" href="index.html">← View Website</a></div>
+<div class="panel"><p class="eyebrow">ADMIN WORKSPACE</p><h1>Website content manager</h1><div class="warning"><b>Demo only — not secure for public use.</b> This starter admin page does not have real authentication or cloud storage. Do not publish it as a live admin system or enter private information. A secure login, database and image storage must be connected before launch.</div>
+<p class="muted">This preview lets you test text editing in this browser. Changes are saved only in this browser using local storage and will not update the public website.</p>
+<div class="field"><label for="headline">Homepage headline</label><input id="headline" value="Build your future with engineering."></div>
+<div class="field"><label for="notice">Notice / announcement</label><textarea id="notice" rows="3" placeholder="Add a sample notice..."></textarea></div>
+<button class="btn primary" onclick="saveDemo()">Save local preview</button> <button class="btn" style="background:#eaf0f6;color:#102d55" onclick="resetDemo()">Reset</button>
+<p id="feedback" class="muted" aria-live="polite"></p></div>
+<div class="panel"><h2>Planned live admin features</h2><div class="grid"><div><b>Content editor</b><p class="muted">Update pages, notices, course descriptions and contact details.</p></div><div><b>Media manager</b><p class="muted">Upload, replace and remove campus and laboratory photographs.</p></div><div><b>Secure administrator login</b><p class="muted">Private sign-in, password reset and role-based access.</p></div><div><b>Cloud database</b><p class="muted">Publish approved updates to the live website.</p></div></div></div>
+</div><script>
+const headline=document.getElementById('headline'),notice=document.getElementById('notice'),feedback=document.getElementById('feedback');
+function saveDemo(){localStorage.setItem('niet-demo-headline',headline.value);localStorage.setItem('niet-demo-notice',notice.value);feedback.textContent='Saved in this browser only. The public website is not changed.';}
+function resetDemo(){localStorage.removeItem('niet-demo-headline');localStorage.removeItem('niet-demo-notice');headline.value='Build your future with engineering.';notice.value='';feedback.textContent='Local preview reset.';}
+headline.value=localStorage.getItem('niet-demo-headline')||headline.value;notice.value=localStorage.getItem('niet-demo-notice')||'';
+</script></body></html>
