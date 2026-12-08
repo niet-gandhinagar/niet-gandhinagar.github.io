@@ -180,3 +180,36 @@
   <script src="script.js"></script>
 </body>
 </html>
+<section class="section" id="demo-admission">
+  <div class="wrap">
+    <span class="contact-label">STUDENT PORTAL</span>
+    <h2>Demo Admission Form</h2>
+    <p>This is only a demonstration. No real admission is being accepted.</p>
+
+    <form id="demoForm">
+      <label>Student Name</label>
+      <input type="text" id="studentName" placeholder="Demo Student" required>
+
+      <label>Course</label>
+      <select id="course" required>
+        <option value="">Select Course</option>
+        <option>Computer Engineering</option>
+        <option>Mechanical Engineering</option>
+        <option>Electrical Engineering</option>
+        <option>Civil Engineering</option>
+      </select>
+
+      <button type="submit">Submit Demo</button>
+      <p id="demoMessage"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById("demoForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("demoMessage").textContent =
+    "Demo Submitted Successfully!";
+});
+</script>
+
